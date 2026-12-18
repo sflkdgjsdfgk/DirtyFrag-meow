@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [master, main]
+    branches: [master, main, 'fix/honor-persist-log-tag-preflight']
     tags: ['v*']
   pull_request:
     branches: [master, main]
