@@ -46,9 +46,7 @@ public class BootReceiver extends BroadcastReceiver implements IReporter {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        // Run exactly once in Direct Boot, before the first unlock. Do not also
-        // react to BOOT_COMPLETED: Android may deliver both broadcasts close together.
-        if (!Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(intent.getAction())) {
+        if (!Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
             return;
         }
         // Nothing can take the shellcode's /dev/df mutex a second time (see RootState), so a run
