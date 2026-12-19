@@ -46,7 +46,7 @@ public class BootReceiver extends BroadcastReceiver implements IReporter {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        if (!Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
+        if (!Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(intent.getAction())) {
             return;
         }
         // Nothing can take the shellcode's /dev/df mutex a second time (see RootState), so a run
